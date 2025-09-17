@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ludoking</title>
+    <style>
+           body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f0f8ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100vw;
+}
+
+#gameContainer {
+    width: 800px;
+    height: 600px;
+    position: relative;
+    transform-origin: center center;
+    /* Initial centering */
+    position: absolute;
+    left: 65%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}   
+        .container {
+            height: 100%;
+            width: 42%;
+            background-color: none;
+            display: block;
+        }
+        .stdiv {
+            margin-top: 12%;
+            width: 100%;
+            height: 10%;
+            background-color: none;
+            display: inline-flex;
+        }
+        #std2 {
+            margin-top: 4%;
+        }
+        .roll1 {
+            height: 85%;
+            width: 30%;
+            background-color: rgb(12, 135, 218);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo{
+            height: 100%;
+            width: 50%;
+            background-color: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .logodiv{
+            width:40%;
+            height:50%;
+            background-color: #f0f8ff;
+            transform:rotate(45deg);
+            border-top-left-radius:50% ;
+            border-bottom-left-radius:50% ;
+            border-top-right-radius: 50%;
+            border: 1px solid black;
+            box-shadow: 1px 1px 1px 1px rgb(27, 26, 26);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            
+        }
+    .logoclr{
+        height:60%;
+        width:60%;
+        border-radius: 50%;
+        background-color: rgb(182, 3, 3);
+        border: 1px solid black;
+        box-shadow: rgb(20, 20, 20);
+    }
+        .suffle {
+            height: 100%;
+            width: 50%;
+            background-color: rgb(236, 216, 209);
+            border: 2px solid rgb(231, 231, 32);
+            border-radius: 5%;
+            box-shadow: 0px 0px 8px 8px rgb(233, 237, 240);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+        }
+        .dice {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.17, 0.67, 0.21, 0.91);
+        }
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+           
+        }
+        .front { transform: translateZ(25px); }
+        .back { transform: rotateY(180deg) translateZ(25px); }
+        .right { transform: rotateY(90deg) translateZ(25px); }
+        .left { transform: rotateY(-90deg) translateZ(25px); }
+        .top { transform: rotateX(90deg) translateZ(25px); }
+        .bottom { transform: rotateX(-90deg) translateZ(25px); }
+
+        .ek{
+            height: 15px;
+            width: 15px;
+            border-radius: 50%;
+            background-color: black;
+        }#dui1{
+            height: 10px;
+            width: 10px;
+            margin-left: 5px;
+            margin-top: 1px;
+        }#dui2{   
+            height: 10px;
+            width: 10px;
+            margin-left: 20px;
+            margin-top: 8px;
+        }#tin1{
+            height: 10px;
+            width: 10px;
+            margin-top: 8px;
+            
+            
+
+        }#tin2{
+            height: 10px;
+            width: 10px;
+             margin-top: 18px;
+           
+        }#tin3{
+            height: 10px;
+            width: 10px;
+           margin-top: 30px;
+           
+        }
+        .all{
+            height: 40px;
+            width: 50px;
+            display: grid;
+            background-color: none;
+            grid-template-columns: 5px 0px;
+            grid-template-rows: 2px 2px;
+            gap:25px;
+        }#car{
+            height: 10px;
+            width: 10px;
+            margin-left: 4px;
+            margin-top: 4px;
+        }
+        .all1{
+            height: 40px;
+            width: 50px;
+            display: grid;
+            background-color: none;
+            grid-template-columns: 12px 12px;
+            grid-template-rows: 2px 2px 2px;
+            gap:10px;
+            position:absolute;
+        }#coy{
+            height: 10px;
+            width: 10px;
+            margin-left: 8px;
+            margin-top: 3px;
+        }
+        .all2 {
+            height: 40px;
+            width: 50px;
+            position: relative;
+            border-radius: 2px;
+        }
+        .dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background-color: black;
+            position: absolute;
+        }
+        .top-left1 {
+            top: 5px;
+            left: 5px;
+        }
+        .top-right1 {
+            top: 5px;
+            right: 5px;
+        }
+        .bottom-left1 {
+            bottom: 5px;
+            left: 5px;
+        }
+        .bottom-right1 {
+            bottom: 5px;
+            right: 5px;
+        }
+        .center1 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .roll2 {
+            margin-left: 40%;
+            height: 85%;
+            width: 30%;
+            background-color: rgb(12, 135, 218);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #color2{
+            background-color: green;
+        }
+        #color3{
+            background-color: blue;
+        }#color4{
+            background-color: yellow;
+        }
+        .enddiv {
+            height: 60%;
+            width: 100%;
+            background-color: white;
+            display: block;
+        }
+        .slot1 {
+            height: 39%;
+            width: 100%;
+            display: flex;  
+            background-color: antiquewhite;
+        }
+        .plyr1 {
+            background-color: red;
+            height: 100%;
+            width: 38%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .inner1 {
+            height: 100%;
+            width: 25%;
+            background-color: aliceblue;
+            border: 2px solid rgb(109, 105, 105);
+            display: flex;
+        }
+        .inner_1 {
+            height: 100%;
+            width: 33%;
+            border-left: 1px solid black;
+            display: block;
+        }
+        .move {
+            height: 16%;
+            width: 100%;
+            border-bottom: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        #move2 {
+            background-color: green;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .plyer2 {
+            background-color: green;
+            height: 100%;
+            width: 38%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+        .slot2 {
+            height: 25%;
+            width: 100%;
+            display: flex;  
+            background-color: antiquewhite;
+        }
+        .midinner {
+            height: 100%;
+            width: 37.4%;
+            background-color: aliceblue;
+            border: 2px solid rgb(109, 105, 105);
+            display: block;
+        }
+        .midinner_1 {
+            height: 33%;
+            width: 100%;
+            display: flex;
+            border: 1px solid black;
+        }
+        .move0 {
+            height: 100%;
+            width: 16%;
+            border-left: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        #move0_2 {
+            background-color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        .midpoint {
+            height: 100%;
+            width: 25%;
+            background-color: aliceblue;
+            border: 1px solid rgb(109, 105, 105);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .midend {
+            height: 100%;
+            width: 38%;
+            background-color: aliceblue;
+            border: 1px solid rgb(109, 105, 105);
+        }
+        #move0_3 {
+            background-color: yellow;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }#move0_30{
+            height: 100%;
+            width: 16%;
+            background-color: yellow;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        .slot3 {
+            width: 100%;
+            height: 38%;
+            background-color: aliceblue;
+            display: flex;  
+            background-color: antiquewhite;
+        }
+        .plyer3 {
+            height: 100%;
+            width: 38%;
+            background-color: blue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .midpoint_1 {
+            height: 100%;
+            width: 33%;
+            border: 1px solid black;
+            display: block;
+            overflow: visible;
+        }
+        .move2 {
+            width: 100%;
+            height: 15.5%;
+            border: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        #move2green{
+            width: 100%;
+            height: 15.5%;
+            border: 1px solid black;
+            background-color: green;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        #move0_1 {
+            background-color: blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        #move0_10{
+            background-color: blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        .plyer4 {
+            height: 100%;
+            width: 38%;
+            background-color: yellow;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .winner{
+            height:100%;
+            width:100%;
+            position: relative;
+        }
+        .tringle{
+            position: absolute;
+            width: 100%;
+            height:100%;
+            clip-path: polygon(var(--points));
+        }
+        .top-left{
+            --points:0% 0%,50% 50%,0% 100%;
+            background-color: red;
+        }.top-right{
+            --points:100% 0%,50% 50%,0% 0%;
+            background-color: green;
+        }
+        .bottom-right{
+            --points:100% 100%,50% 50%,100% 0%;
+            background-color: yellow;
+        } .bottom-left{
+            --points:0% 100%,50% 50%,100% 100%;
+            background-color: blue;
+        }
+        .item {
+            height: 70%;
+            width: 70%;
+            background-color: #f0f8ff;
+            display: grid;
+            grid-template-columns: 35% 35%;
+            grid-template-rows: 35% 35%;
+            gap: 10%;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+        .itemguti {
+            height: 80%;
+            width: 80%;
+            margin-top: 50%;
+            margin-left: 10%;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }.guti{
+            height: 40%;
+            width: 40%;
+            border-radius: 50%;
+            border: 2px solid black;
+            overflow: visible;
+            position: relative;
+        }.pgt{
+            height:25px;
+            width: 25px;
+            background-color:none;
+            position:relative;
+            bottom:18px;
+            right:3px
+        }
+        .plogo{
+            width:75%;
+            height:75%;
+            background-color: #f0f8ff;
+            transform:rotate(45deg);
+            border-top-left-radius:50% ;
+            border-bottom-left-radius:50% ;
+            border-top-right-radius: 50%;
+            border: 1px solid black;
+            box-shadow: 1px 1px 1px 1px rgb(27, 26, 26);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+
+        }.pcircle{
+            height:60%;
+            width:60%;
+            border-radius: 50%;
+            background-color: rgb(182, 3, 3);
+            border: 1px solid black;
+            box-shadow: rgb(20, 20, 20);
+        }
+
+        #one {
+            background-color: red;
+        }
+        #two {
+            background-color: green;
+        }
+        #three {
+            background-color: blue;
+        }
+        #four {
+            background-color: yellow;
+        }
+        .tekka{
+            height: 100%;
+            width: 100;
+            display: flex;
+        }
+        .big {
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 20px rgb(221, 66, 5);
+        }
+       @keyframes jumpeffect {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-10px) scale(1);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}.redbox{
+    height:28px;
+    width:28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: red;
+}
+.greenbox{
+    height:28px;
+    width:28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:green;
+}.bluebox{
+    height:28px;
+    width:28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:blue;
+}.yellowbox{
+    height:28px;
+    width:28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:yellow;
+}
+
+.jumping {
+    animation: jumpeffect 0.5s ease;
+    z-index:5; 
+}
+#redtriangle {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+#greentriangle {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#bluetriangle {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+#yellowtriangle {
+    display: flex;
+    justify-content: flex-end;
+    align-items:center;
+}@media (max-width: 600px) {
+    #gameContainer {
+        left:95%;
+        transform: translate(-50%, -50%) scale(0.8) !important;
+    }
+}
+
+@media (max-height: 400px) {
+    #gameContainer {
+        transform: translate(-50%, -50%) scale(0.7) !important;
+    }
+}
+        
+</style>
+</head>
+<body>
+    <div id='gameContainer' >
+    <div class="container">
+        <div class="stdiv">
+            <div class="roll1">
+                <div class="logo" id="abcd">
+                    <div class="logodiv">
+                        <div class="logoclr" id="color1">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="suffle" id="logo1">
+                    <div class="dice" id="rolling1">
+                        <div class="face front" id="first">
+                            <div class="ek"></div>
+                        </div>
+                        <div class="face back"id="second">
+                            <div class="ek" id="dui1"></div>
+                            <div class="ek" id="dui2"></div>
+                        </div>
+                        <div class="face right" id="third">
+                             <div class="tekka">
+                                <div class="ek" id="tin1"></div>
+                                <div class="ek" id="tin2"></div>
+                                <div class="ek" id="tin3"></div>
+                            </div>
+                        </div>
+                        <div class="face left" id="forth">
+                            <div class="all">
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                            </div>
+                        </div>
+                        <div class="face top" id="fifth">
+                            <div class="all1">
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                            </div>
+                            
+                        </div>
+                        <div class="face bottom" id="sixth">
+                            <div class="all2">
+                                <div class="dot top-left1"></div>
+                                <div class="dot top-right1"></div>
+                                <div class="dot bottom-left1"></div>
+                                <div class="dot bottom-right1"></div>
+                                <div class="dot center1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="roll2">
+                <div class="logo" id="abcd1">
+                    <div class="logodiv">
+                        <div class="logoclr" id="color2"></div>
+                    </div>
+                </div>
+                <div class="suffle" id="logo2">
+                    <div class="dice" id="rolling2">
+                        <div class="face front" id="first">
+                            <div class="ek"></div>
+                        </div>
+                        <div class="face back"id="second">
+                            <div class="ek" id="dui1"></div>
+                            <div class="ek" id="dui2"></div>
+                        </div>
+                        <div class="face right" id="third">
+                             <div class="tekka">
+                                <div class="ek" id="tin1"></div>
+                                <div class="ek" id="tin2"></div>
+                                <div class="ek" id="tin3"></div>
+                            </div>
+                        </div>
+                        <div class="face left" id="forth">
+                            <div class="all">
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                            </div>
+                        </div>
+                        <div class="face top" id="fifth">
+                            <div class="all1">
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                            </div>
+                            
+                        </div>
+                        <div class="face bottom" id="sixth">
+                            <div class="all2">
+                                <div class="dot top-left1"></div>
+                                <div class="dot top-right1"></div>
+                                <div class="dot bottom-left1"></div>
+                                <div class="dot bottom-right1"></div>
+                                <div class="dot center1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="enddiv">
+            <div class="slot1">
+                <div class="plyr1">
+                    <div class="item">
+                        <div class="itemguti redini1" id="one">
+                            <div class="guti redposition1 imred" id="circle1" >
+                                <div class="pgt" id="red">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="one"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti redini2" id="one">
+                            <div class="guti redposition2 imred" id="circle1">
+                                <div class="pgt" id="green">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="one" ></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti redini3" id="one">
+                            <div class="guti redposition3 imred" id="circle1">
+                                <div class="pgt" id="blue">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="one"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti redini4" id="one">
+                            <div class="guti redposition4 imred" id="circle1">
+                                <div class="pgt" id ="yellow">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="one"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner1">
+                    <div class="inner_1" id="inner_1">
+                        <div class="move red10 green49 yellow36 blue23 cut46"></div>
+                        <div class="move red9 green48 yellow35 blue22 cut45"></div>
+                        <div class="move red8 green47 yellow34 blue21 cut44"></div>
+                        <div class="move red7 green46 yellow33 blue20 cut43"></div>
+                        <div class="move red6 green45 yellow32 blue19 cut42"></div>
+                        <div class="move red5 green44 yellow31 blue18 cut41"></div>
+                    </div>
+                    <div class="inner_1" id="inner_2">
+                        <div class="move red11 green50 yellow37 blue24 cut47"></div>
+                        <div class="move green51" id="move2"></div>
+                        <div class="move green52" id="move2"></div>
+                        <div class="move green53" id="move2"></div>
+                        <div class="move green54" id="move2"></div>
+                        <div class="move green55" id="move2"></div>
+                    </div>
+                    <div class="inner_1" id="inner_3">
+                        <div class="move  zero red12 yellow38 blue25 cut40"></div>
+                        <div class="move  red13 yellow39 blue26 green0" id="move2green"></div>
+                        <div class="move  red14 green1 yellow40 blue27 cut39" id="move21green"></div>
+                        <div class="move  red15 green2 yellow41 blue28 cut38" ></div>
+                        <div class="move  red16 green3 yellow42 blue29 cut37"></div>
+                        <div class="move red17 green4 yellow43 blue30 cut36"></div>
+                    </div>
+                </div>
+                <div class="plyer2">
+                    <div class="item">
+                        <div class="itemguti grrenini1" id="two">
+                            <div class="guti greenpos1 imgreen" id="circle2">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="two"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti greenini2" id="two">
+                            <div class="guti greenpos2 imgreen" id="circle2">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="two"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti greenini3" id="two">
+                            <div class="guti greenpos3 imgreen" id="circle2">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="two"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti greenini4" id="two">
+                            <div class="guti greenpos4 imgreen" id="circle2">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="two"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slot2">
+                <div class="midinner">
+                    <div class="midinner_1" id="midinner_1">
+                        <div class="move0  zero green38 yellow25 blue12 cut35"></div>
+                        <div class="move0 green39 yellow26 blue13 red0" id="move0_2"></div>
+                        <div class="move0 red1 green40 yellow27 blue14 cut34" ></div>
+                        <div class="move0 red2 green41 yellow28 blue15 cut33"></div>
+                        <div class="move0 red3 green42 yellow29 blue16 cut32"></div>
+                        <div class="move0 red4 green43 yellow30 blue17 cut31"></div>
+                    </div>
+                    <div class="midinner_1" id="midinner_2">
+                        <div class="move0 red50 green37 yellow24 blue11 cut48"></div>
+                        <div class="move0 red51" id="move0_2"></div>
+                        <div class="move0 red52" id="move0_2"></div>
+                        <div class="move0 red53" id="move0_2"></div>
+                        <div class="move0 red54" id="move0_2"></div>
+                        <div class="move0 red55" id="move0_2"></div>
+                    </div>
+                    <div class="midinner_1" id="midinner_3">
+                        <div class="move0 red49 green36 yellow23 blue10 cut30"></div>
+                        <div class="move0 red48 green35 yellow22 blue9 cut29"></div>
+                        <div class="move0 red47 green34 yellow21 blue8 cut28"></div>
+                        <div class="move0 red46 green33  yellow20 blue7 cut27"></div>
+                        <div class="move0 red45 green32 yellow19 blue6 cut26" ></div>
+                        <div class="move0 red44 green31 yellow18 blue5 cut25"></div>
+                    </div>
+                </div>
+                <div class="midpoint">
+                    <div class="winner">
+                        <div class=" tringle top-left redtriangle " id="redtriangle">
+                            <div class="redbox"></div>
+                        </div>
+                        <div class=" tringle top-right greentriangle"id="greentriangle">
+                            <div class="greenbox"></div>
+                        </div>
+                        <div class=" tringle bottom-right yellowtriangle"id="yellowtriangle">
+                            <div class="yellowbox"></div>
+                        </div>
+                        <div class=" tringle bottom-left bluetriangle "id="bluetriangle">
+                            <div class="bluebox"></div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="midend">
+                    <div class="midinner_1" id="midinnerend_1">
+                        <div class="move0 red18 green5 yellow44 blue31 cut24"></div>
+                        <div class="move0 red19 green6 yellow45 blue32 cut23"></div>
+                        <div class="move0 red20 green7 yellow46 blue33 cut22"></div>
+                        <div class="move0 red21 green8 yellow47 blue34 cut21"></div>
+                        <div class="move0 red22 green9 yellow48 blue35 cut20"></div>
+                        <div class="move0 red23 green10 yellow49 blue36 cut19"></div>
+                    </div>
+                    <div class="midinner_1" id="midinnerend_2">
+                        <div class="move0 yellow55" id="move0_3"></div>
+                        <div class="move0 yellow54" id="move0_3"></div>
+                        <div class="move0 yellow53" id="move0_3"></div>
+                        <div class="move0 yellow52" id="move0_3"></div>
+                        <div class="move0 yellow51" id="move0_3"></div>
+                        <div class="move0 red24 green11 yellow50 blue37 cut18" ></div>
+                    </div>
+                    <div class="midinner_1" id="midinnerend_3">
+                        <div class="move0 red30 green17 yellow4 blue43 cut17"></div>
+                        <div class="move0 red29 green16 yellow3 blue42 cut16"></div>
+                        <div class="move0 red28 green15 yellow2 blue41 cut15"></div>
+                        <div class="move0 red27 green14 yellow1 blue40 cut14"id="move0_301"></div>
+                        <div class="move0 red26 green13 blue39 yellow0" id="move0_30"></div>
+                        <div class="move0 zero red25 green12 blue38 cut13"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slot3">
+                <div class="plyer3">
+                    <div class="item">
+                        <div class="itemguti blueini1" id="three">
+                            <div class="guti bluepos1 imblue" id="circle3">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="three"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti blueini2" id="three">
+                            <div class="guti bluepos2 imblue" id="circle3">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="three"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti blueini3" id="three">
+                            <div class="guti bluepos3 imblue" id="circle3">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="three"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti blueini4" id="three">
+                            <div class="guti bluepos4 imblue" id="circle3">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="three"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="midpoint">
+                    <div class="midpoint_1" id="midpoint_1">
+                        <div class="move2 red43 green30 yellow17 blue4 cut1"></div>
+                        <div class="move2 red42 green29 yellow16 blue3 cut2"></div>
+                        <div class="move2 red41 green28 yellow15 blue2 cut3"></div>
+                        <div class="move2 red40 green27 yellow14 blue1 cut4"></div>
+                        <div class="move2 red39 green26 yellow13 blue0" id="move0_10"></div>
+                        <div class="move2 zero red38 green25 yellow12 cut5"></div>
+                    </div>
+                    <div class="midpoint_1" id="midpoint_2">
+                        <div class="move2 blue55" id="move0_1"></div>
+                        <div class="move2 blue54" id="move0_1"></div>
+                        <div class="move2 blue53" id="move0_1"></div>
+                        <div class="move2 blue52" id="move0_1"></div>
+                        <div class="move2 blue51" id="move0_1"></div>
+                        <div class="move2 red37 green24 yellow11 blue50 cut6" ></div>
+                    </div>
+                    <div class="midpoint_1" id="midpoint_3">
+                        <div class="move2 red31 green18 yellow5 blue44 cut7"></div>
+                        <div class="move2 red32 green19 yellow6 blue45 cut8"></div>
+                        <div class="move2 red33 green20 yellow7 blue46 cut9"></div>
+                        <div class="move2 red34 green21 yellow8 blue47 cut10"></div>
+                        <div class="move2 red35 green22 yellow9 blue48 cut11"></div>
+                        <div class="move2 red36 green23 yellow10 blue49 cut12"></div>
+                    </div>
+                </div>
+                <div class="plyer4">
+                    <div class="item">
+                        <div class="itemguti yellowini1" id="four">
+                            <div class="guti yellowpos1 imyellow" id="circle4">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle"id="four"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti yellowini2" id="four">
+                            <div class="guti yellowpos2 imyellow"id="circle4">
+                                <div class="pgt" >
+                                    <div class="plogo">
+                                        <div class="pcircle" id="four"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti yellowini3" id="four">
+                            <div class="guti yellowpos3 imyellow" id="circle4">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="four"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itemguti yellowini4" id="four">
+                            <div class="guti yellowpos4 imyellow" id="circle4">
+                                <div class="pgt">
+                                    <div class="plogo">
+                                        <div class="pcircle" id="four"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="stdiv" id="std2">
+            <div class="roll1">
+                <div class="logo" id="abcd2">
+                    <div class="logodiv">
+                        <div class="logoclr" id="color3">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="suffle" id="logo3">
+                    <div class="dice" id="rolling3">
+                        <div class="face front" id="first">
+                            <div class="ek"></div>
+                        </div>
+                        <div class="face back"id="second">
+                            <div class="ek" id="dui1"></div>
+                            <div class="ek" id="dui2"></div>
+                        </div>
+                        <div class="face right" id="third">
+                             <div class="tekka">
+                                <div class="ek" id="tin1"></div>
+                                <div class="ek" id="tin2"></div>
+                                <div class="ek" id="tin3"></div>
+                            </div>
+                        </div>
+                        <div class="face left" id="forth">
+                            <div class="all">
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                            </div>
+                        </div>
+                        <div class="face top" id="fifth">
+                            <div class="all1">
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                            </div>
+                            
+                        </div>
+                        <div class="face bottom" id="sixth">
+                            <div class="all2">
+                                <div class="dot top-left1"></div>
+                                <div class="dot top-right1"></div>
+                                <div class="dot bottom-left1"></div>
+                                <div class="dot bottom-right1"></div>
+                                <div class="dot center1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="roll2">
+                <div class="logo" id="abcd3">
+                    <div class="logodiv">
+                        <div class="logoclr" id="color4">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="suffle" id="logo4">
+                    <div class="dice" id="rolling4">
+                        <div class="face front" id="first">
+                            <div class="ek"></div>
+                        </div>
+                        <div class="face back"id="second">
+                            <div class="ek" id="dui1"></div>
+                            <div class="ek" id="dui2"></div>
+                        </div>
+                        <div class="face right" id="third">
+                             <div class="tekka">
+                                <div class="ek" id="tin1"></div>
+                                <div class="ek" id="tin2"></div>
+                                <div class="ek" id="tin3"></div>
+                            </div>
+                        </div>
+                        <div class="face left" id="forth">
+                            <div class="all">
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                                <div class="ek" id="car"></div>
+                            </div>
+                        </div>
+                        <div class="face top" id="fifth">
+                            <div class="all1">
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                                <div class="ek" id="coy"></div>
+                            </div>
+                            
+                        </div>
+                        <div class="face bottom" id="sixth">
+                            <div class="all2">
+                                <div class="dot top-left1"></div>
+                                <div class="dot top-right1"></div>
+                                <div class="dot bottom-left1"></div>
+                                <div class="dot bottom-right1"></div>
+                                <div class="dot center1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+<script>
+function resizeGame() {
+    const container = document.getElementById('gameContainer');
+    if (!container) return;
+    
+    const gameWidth = 800;
+    const gameHeight = 600;
+    
+    // Calculate scale to fit window
+    const scaleX = window.innerWidth / gameWidth;
+    const scaleY = window.innerHeight / gameHeight;
+    const scale = Math.min(scaleX, scaleY) * 0.95; // 95% of available space
+    
+    // Apply scaling while maintaining center position
+    container.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    
+    // Handle portrait mode on mobile
+    if (window.innerHeight > window.innerWidth) {
+        container.style.transform = `translate(-50%, -50%) scale(${scale * 0.9})`;
+    }
+}
+
+// Add orientation change listener
+window.addEventListener('orientationchange', function() {
+    setTimeout(resizeGame, 200);
+});
+document.addEventListener('DOMContentLoaded', function() {
+    resizeGame();
+    window.addEventListener('resize', resizeGame);
+    
+    // Force initial centering
+    setTimeout(resizeGame, 100);
+    setTimeout(resizeGame, 500); // Second check after potential layout changes
+});
+    let currentPlayer = null;
+    let diceValue = 0;
+    let diceValuered = 0;
+    let diceValuegreen = 0;
+    let diceValueblue = 0;
+    let diceValueyellow= 0;
+    var countoutred=0;
+    var countoutgreen=0;
+    var countoutyellow=0;
+    var countoutblue=0;
+    var movetonext=false;
+    var movered=0;
+    var movegreen=0;
+    var moveyellow=0;
+    var moveblue=0;
+    var Player1=0;
+    var Player2=0;
+    var Player3=0;
+    var Player4=0;
+    var Player1in=0;
+    var Player2in=0;
+    var Player3in=0;
+    var Player4in=0;
+    var redposition1=0;
+    var redposition2=0;
+    var redposition3=0;
+    var redposition4=0;
+    var greenpos1=0;
+    var greenpos2=0;
+    var greenpos3=0;
+    var greenpos4=0;
+    var yellowpos1=0;
+    var yellowpos2=0;
+    var yellowpos3=0;
+    var yellowpos4=0;
+    var bluepos1=0;
+    var bluepos2=0;
+    var bluepos3=0;
+    var bluepos4=0;
+    var countclickred=1;
+    var countclickgreen=1;
+    var countclickblue=1;
+    var countclickyellow=1;
+    var countclick;
+    var diceabcd=0;
+    var diceabcd1=0;
+    var diceabcd2=0;
+    var diceabcd3=0;
+    var countclickred2=1;
+    var countclickgreen2=1;
+    var countclickyellow2=1;
+    var countclickblue2=1;
+    const aryy4= ['yellow0','yellow1','yellow2','yellow3','yellow4','yellow5','yellow6','yellow7','yellow8','yellow9','yellow10',
+                'yellow11','yellow12','yellow13','yellow14','yellow15','yellow16','yellow17','yellow18','yellow19','yellow20',
+                'yellow21','yellow22','yellow23','yellow24','yellow25','yellow26','yellow27','yellow28','yellow29','yellow30',
+                'yellow31','yellow32','yellow33','yellow34','yellow35','yellow36','yellow37','yellow38','yellow39','yellow40',
+                'yellow41','yellow42','yellow43','yellow44','yellow45','yellow46','yellow47','yellow48','yellow49','yellow50',
+                'yellow51','yellow52','yellow53','yellow54','yellow55','yellowbox'];
+    const array4=['yellowpos1','yellowpos2','yellowpos3','yellowpos4'];
+    const array1=['redposition1','redposition2','redposition3','redposition4'];
+    const aryy1 = ['red0','red1','red2','red3','red4','red5','red6','red7','red8','red9','red10',
+                'red11','red12','red13','red14','red15','red16','red17','red18','red19','red20',
+                'red21','red22','red23','red24','red25','red26','red27','red28','red29','red30',
+                'red31','red32','red33','red34','red35','red36','red37','red38','red39','red40',
+                'red41','red42','red43','red44','red45','red46','red47','red48','red49','red50',
+                'red51','red52','red53','red54','red55','redbox'];
+    const array2=['greenpos1','greenpos2','greenpos3','greenpos4'];
+    const aryy2=['green0','green1','green2','green3','green4','green5','green6','green7','green8','green9','green10',
+                'green11','green12','green13','green14','green15','green16','green17','green18','green19','green20',
+                'green21','green22','green23','green24','green25','green26','green27','green28','green29','green30',
+                'green31','green32','green33','green34','green35','green36','green37','green38','green39','green40',
+                'green41','green42','green43','green44','green45','green46','green47','green48','green49','green50',
+                'green51','green52','green53','green54','green55','greenbox'];
+    const array3=['bluepos1','bluepos2','bluepos3','bluepos4'];
+    const aryy3=['blue0','blue1','blue2','blue3','blue4','blue5','blue6','blue7','blue8','blue9','blue10',
+                'blue11','blue12','blue13','blue14','blue15','blue16','blue17','blue18','blue19','blue20',
+                'blue21','blue22','blue23','blue24','blue25','blue26','blue27','blue28','blue29','blue30',
+                'blue31','blue32','blue33','blue34','blue35','blue36','blue37','blue38','blue39','blue40',
+                'blue41','blue42','blue43','blue44','blue45','blue46','blue47','blue48','blue49','blue50',
+                'blue51','blue52','blue53','blue54','blue55','bluebox'];
+
+let hide = document.body.innerHTML;
+document.body.innerHTML = '';
+document.body.style.display = 'flex';
+document.body.style.justifyContent = 'center';
+document.body.style.alignItems = 'center';
+document.body.style.height = '100vh';
+document.body.style.margin = '0';
+let selectcontainer = document.createElement("div");
+selectcontainer.style.height = '50%';
+selectcontainer.style.width = "50%";
+selectcontainer.style.backgroundColor = 'white';
+selectcontainer.style.display = 'flex';
+selectcontainer.style.flexDirection = 'column';
+selectcontainer.style.justifyContent = 'center';
+selectcontainer.style.alignItems = 'center';
+selectcontainer.style.borderRadius = '10px';
+selectcontainer.style.boxShadow = '0 0 20px rgba(0,0,0,0.3)';
+let title = document.createElement("h1");
+title.textContent = "Select Game Mode";
+title.style.marginBottom = '30px';
+title.style.color = '#333';
+
+let option1 = createOption("2 Players", "green");
+let option2 = createOption("3 Players", "red");
+let option3 = createOption("4 Players", "blue");
+selectcontainer.appendChild(title);
+selectcontainer.appendChild(option1);
+selectcontainer.appendChild(option2);
+selectcontainer.appendChild(option3);
+
+document.body.appendChild(selectcontainer);
+function createOption(text, color) {
+    let button = document.createElement("button");
+    button.textContent = text;
+    button.style.width = '60%';
+    button.style.padding = '15px';
+    button.style.margin = '10px';
+    button.style.border = 'none';
+    button.style.borderRadius = '5px';
+    button.style.backgroundColor = color;
+    button.style.color = 'white';
+    button.style.fontSize = '18px';
+    button.style.cursor = 'pointer';
+    button.style.transition = 'all 0.3s';
+    button.onmouseover = function() {
+        this.style.transform = 'scale(1.05)';
+    };
+    button.onmouseout = function() {
+        this.style.transform = 'scale(1)';
+    };
+    
+    button.onclick = function() {
+        let players = parseInt(text);
+        startGame(players);
+    };
+    
+    return button;
+}
+
+function startGame(players) {
+    document.body.removeChild(selectcontainer);
+    document.body.innerHTML = hide;
+    document.body.style.display = ''; 
+    let gamestart=new Audio('New folder/win.mp3');
+    gamestart.play();
+    if (players===2){
+        const playerIds = ['abcd', 'abcd3'];
+        const startFrom = Math.floor(Math.random() * 2);
+        const playerIds1 = ['abcd',  'abcd3'];
+        start(playerIds,startFrom,playerIds1);
+    }else if(players===3){
+        const playerIds = ['abcd', 'abcd1', 'abcd3'];
+        const startFrom = Math.floor(Math.random() * 3);
+        const playerIds1 = ['abcd', 'abcd1', 'abcd3'];
+        start(playerIds,startFrom,playerIds1);
+    }else{
+        const playerIds = ['abcd', 'abcd1', 'abcd3', 'abcd2'];
+        const startFrom = Math.floor(Math.random() * 4);
+        const playerIds1 = ['abcd', 'abcd1', 'abcd2', 'abcd3'];
+        start(playerIds,startFrom,playerIds1);
+    }
+    
+
+}
+function start(playerIds,startFrom,playerIds1){
+    
+currentPlayer = playerIds1[startFrom];
+    document.getElementById('rolling1').onclick = function() { 
+    if(currentPlayer === 'abcd')rotate(this, 'abcd');
+    document.getElementById('rolling1').onclick = null;
+    };
+    document.getElementById('rolling2').onclick = function() { 
+        if(currentPlayer === 'abcd1') {rotate(this, 'abcd1'); }
+        document.getElementById('rolling2').onclick =null;
+    };
+    document.getElementById('rolling3').onclick = function() { 
+        if(currentPlayer === 'abcd2') rotate(this, 'abcd2' ); 
+        document.getElementById('rolling3').onclick = null;
+    };
+    document.getElementById('rolling4').onclick = function() { 
+        if(currentPlayer === 'abcd3') rotate(this, 'abcd3'); 
+        document.getElementById('rolling4').onclick = null;
+    };
+    function moveToNextPlayer() {
+         document.getElementById('rolling1').onclick=null;
+          document.getElementById('rolling2').onclick=null;
+           document.getElementById('rolling3').onclick=null;
+            document.getElementById('rolling4').onclick=null;
+        const currentIndex = playerIds.indexOf(currentPlayer);
+        const nextIndex = (currentIndex + 1) % playerIds.length;
+        currentPlayer = playerIds[nextIndex];
+        document.getElementById('rolling1').onclick = function() { 
+    if(currentPlayer === 'abcd')rotate(this, 'abcd');
+    document.getElementById('rolling1').onclick = null;
+    };
+    document.getElementById('rolling2').onclick = function() { 
+        if(currentPlayer === 'abcd1') {rotate(this, 'abcd1'); }
+        document.getElementById('rolling2').onclick =null;
+    };
+    document.getElementById('rolling3').onclick = function() { 
+        if(currentPlayer === 'abcd2') rotate(this, 'abcd2' ); 
+        document.getElementById('rolling3').onclick = null;
+    };
+    document.getElementById('rolling4').onclick = function() { 
+        if(currentPlayer === 'abcd3') rotate(this, 'abcd3'); 
+        document.getElementById('rolling4').onclick = null;
+    };
+        highlightPlayer(currentPlayer);
+    }
+     function highlightPlayer(playerId) {
+        document.querySelectorAll('.logo').forEach(logo => {
+            logo.classList.remove('big');
+        });
+        const playerLogo = document.getElementById(playerId);
+        if(playerLogo) {
+            playerLogo.classList.add('big');
+        }
+    }
+    function rotate(dice, playerId) { 
+        let diceaudio=new Audio('New folder/dice.mp3');
+            diceaudio.play();
+        const rotateX = 3 * 360;
+        const rotateY = 3 * 360;
+        let p=6;
+        dice.style.transform =` rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        setTimeout(() => {
+            if(playerId==='abcd' && diceabcd===12){
+                p=5;
+            }else if(playerId==='abcd1' && diceabcd1===12){
+                p=5;
+            }else if(playerId==='abcd2' && diceabcd2===12){
+                p=5;
+            }else if(playerId==='abcd3' && diceabcd3===12){
+                p=5;
+            }else{
+                p=6;
+            }
+            diceValue = Math.floor(Math.random() * p) + 1;
+            if(diceValue === 1 ) {
+                dice.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            } else if(diceValue === 2) {
+                dice.style.transform = `rotateX(180deg) rotateY(0deg)`;
+            } else if(diceValue === 3) {
+                dice.style.transform = `rotateX(0deg) rotateY(270deg)`;
+            } else if(diceValue === 4) {
+                dice.style.transform =` rotateX(0deg) rotateY(90deg)`;
+            } else if(diceValue === 5) {
+                dice.style.transform = `rotateX(90deg) rotateY(0deg)`;
+            } else if(diceValue === 6) {
+                dice.style.transform = `rotateX(270deg) rotateY(0deg)`;
+                
+            }
+            if(playerId==='abcd'){
+                diceValuered=diceValue;
+            }else if(playerId==='abcd1'){
+                diceValuegreen=diceValue;
+            }
+            else if(playerId==='abcd2'){
+                diceValueblue=diceValue;
+            }
+            else if(playerId==='abcd3'){
+                diceValueyellow=diceValue;
+            }
+            handleDiceRoll(playerId, diceValue);
+        }, 200);
+    }
+function movenext(){
+     countclickred=0;
+     countclickgreen=0;
+     countclickblue=0;
+     countclickyellow=0;
+     countclick=0;
+    moveToNextPlayer();
+            if(currentPlayer==="abcd"){
+            const boxes = document.getElementsByClassName("plyr1");
+            const colors = [" red", "rgb(88, 1, 1)", "red", "rgb(88, 1, 1)",
+                             "red"," red", "rgb(88, 1, 1)", "red", "rgb(88, 1, 1)",
+                              "red"];
+            for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                Array.from(boxes).forEach(el => {
+                el.style.backgroundColor = colors[i];
+                });
+            }, i * 200);
+            }
+            }else if(currentPlayer==="abcd1"){
+            const boxes = document.getElementsByClassName("plyer2");
+            const colors = ["green", " rgb(1, 66, 1)", "green", 
+                            " rgb(1, 66, 1)", "green","green",
+                             " rgb(1, 66, 1)", "green", " rgb(1, 66, 1)",
+                              "green"];
+            for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                Array.from(boxes).forEach(el => {
+                el.style.backgroundColor = colors[i];
+                });
+            }, i * 200);
+            }
+
+
+            }else if(currentPlayer==="abcd2"){
+            const boxes = document.getElementsByClassName("plyer3");
+            const colors = ["blue", " rgb(3, 3, 80)", "blue", 
+                        "rgb(3, 3, 80)", "blue","blue", " rgb(3, 3, 80)", 
+                        "blue", "rgb(3, 3, 80)", "blue"];
+            for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                Array.from(boxes).forEach(el => {
+                el.style.backgroundColor = colors[i];
+                });
+            }, i * 200);
+            }
+            }else if(currentPlayer==="abcd3"){
+            const boxes = document.getElementsByClassName("plyer4");
+            const colors = ["yellow", "rgb(73, 73, 2)", "yellow", 
+                            "rgb(73, 73, 2)", "yellow","yellow", "rgb(73, 73, 2)",
+                            "yellow", "rgb(73, 73, 2)", "yellow"];
+            for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                Array.from(boxes).forEach(el => {
+                el.style.backgroundColor = colors[i];
+                });
+            }, i * 200);
+            }
+         }  
+}  
+function handleDiceRoll(playerId, value) {
+    if(value === 6) {
+        let bighigh = '';
+        let array = [];
+        let contains='';
+        if(playerId === 'abcd') {
+            diceabcd+=6;
+            countclickred=1;
+            countclick=1;
+            bighigh = 'move0_2';
+            contains = '.imred';
+            array = aryy1;
+            document.getElementById('rolling1').onclick = null;
+        } else if(playerId === 'abcd1') {
+            contains = '.imgreen';
+            diceabcd1+=6;
+            countclickgreen=1;
+            countclick=1;
+            bighigh = 'move2green';
+            array = aryy2;
+            document.getElementById('rolling2').onclick = null;
+        } else if(playerId === 'abcd2') {
+            countclickblue=1;
+            diceabcd2+=6;
+            countclick=1;
+            bighigh = 'move0_10';
+            contains = '.imblue';
+            array = aryy3;
+            document.getElementById('rolling3').onclick = null;
+        } else if(playerId === 'abcd3') {
+            diceabcd3+=6;
+            countclickyellow=1;
+            countclick=1;
+            bighigh = 'move0_30';
+            contains = '.imyellow';
+            array = aryy4;
+            document.getElementById('rolling4').onclick = null;
+        }
+        highlightPlayerGuti(playerId,contains,array);
+        highlightPlayer(playerId);
+        highlight6(bighigh, contains);
+        highlightall(array, contains,playerId);
+    } else {
+        // Define array and contains for non-6 rolls
+        let array = [];
+        let contains = '';
+        if(playerId === 'abcd') {
+            diceabcd=0;
+            countclickred=1;
+            countclick=1;
+            contains = '.imred';
+            array = aryy1;
+        } else if(playerId === 'abcd1') {
+            diceabcd1=0;
+            contains = '.imgreen';
+            countclickgreen=1;
+            countclick=1;
+            array = aryy2;
+        } else if(playerId === 'abcd2') {
+            diceabcd2=0;
+            contains = '.imblue';
+            countclickblue=1;
+            countclick=1;
+            array = aryy3;
+        } else if(playerId === 'abcd3') {
+            diceabcd3=0;
+            contains = '.imyellow';
+            countclickyellow=1;
+            countclick=1;
+            array = aryy4;
+        }
+        
+        if((playerId === 'abcd' && Player1 === 0) || 
+            (playerId === 'abcd1' && Player2 === 0 )||
+            (playerId === 'abcd2' && Player3 === 0)||
+           (playerId === 'abcd3' && Player4 === 0 )){
+           movenext();
+        } else {
+            highlightall(array, contains,playerId);
+        }
+    }
+}  
+function rehighlightplayerguti(mainstand){//namanoguti move korar por main stand er guti highlightoff hobe
+        let colorId = '';
+        if(mainstand=== 'abcd') {
+            colorId = 'one';
+        } else if(mainstand === 'abcd1') {
+            colorId = 'two';
+        } else if(mainstand === 'abcd2') {
+            colorId = 'three';
+        } else if(mainstand === 'abcd3') {
+            colorId = 'four';
+        }
+        document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+            guti.style.border = '2px solid black';
+            const strat=guti.querySelectorAll('div');
+            strat.forEach(div=>{
+                    if(div.className==='pgt'){
+                        div.style.height="";
+                        div.style.width='';
+                    }
+                });
+
+        });
+}
+function highlightPlayerGuti(playerId,contains,array) {
+    
+        let colorId = '';
+        if(playerId === 'abcd') {
+            colorId = 'one';
+            countclickred2=1;
+        } else if(playerId === 'abcd1') {
+            colorId = 'two';
+            countclickgreen2=1;
+        } else if(playerId === 'abcd2') {
+            colorId = 'three';
+            countclickblue2=1;
+        } else if(playerId === 'abcd3') {
+            colorId = 'four';
+            countclickyellow2=1;
+        }
+        document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                guti.onclick=null;})
+        document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {//maincounter highlight6
+            guti.style.height='50%';
+            guti.style.width='50%';
+            guti.style.border = '2px dotted black';
+            const strat=guti.querySelectorAll('div');
+            strat.forEach(div=>{
+                    if(div.className==='pgt'){
+                        div.style.height="30px";
+                        div.style.width='30px';
+                    }
+                });
+
+        });
+        let stop=true;
+        if(colorId ==='one'){
+            document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                guti.onclick = function() {
+                    if(countclickred2===0)return;
+                    countclickred2=0;
+                    rehighlightall(array, contains);
+                   
+                     document.getElementById('rolling1').onclick = function() { 
+                        if(currentPlayer === 'abcd')rotate(this, 'abcd');
+                        document.getElementById('rolling1').onclick =null;
+                        };
+                    diceValuered=0;
+                    if(stop===true){
+                            if (diceValue === 6 && guti.id==='circle1') {
+                            const parent = document.getElementById('move0_2');
+                            guti.style.height='5%';
+                            guti.style.width='5%';
+                            guti.style.border = '2px solid black';
+                            if (parent) {
+                               parent.appendChild(this);  
+                               rehighlight6('move0_2');
+                                Player1++;
+                               resizePgtElements1('move0_2',aryy1,'abcd',array1,colorId);
+                              
+                            }  
+                        }stop=false;
+                    }
+                    document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                        guti.style.border = '2px solid black';
+                        const strat=guti.querySelectorAll('div');
+                        strat.forEach(div=>{
+                                if(div.className==='pgt'){
+                                    div.style.height="";
+                                    div.style.width=''; //remove main counterhighlight6
+                                }
+                            });
+
+                    });
+                }
+            });
+
+        }else if(colorId==='two'){
+            document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                guti.onclick=function(){
+                     if(countclickgreen2===0)return;
+                      countclickgreen2=0;
+                    rehighlightall(array, contains);
+                    
+                    document.getElementById('rolling2').onclick = function() { 
+                        if(currentPlayer === 'abcd1')rotate(this, 'abcd1');
+                         document.getElementById('rolling2').onclick =null;
+                        };
+                    diceValuegreen=0;
+                    if(stop===true){
+                        const parent = document.getElementById('move2green');
+                        guti.style.height='5%';
+                        guti.style.width='5%';
+                        guti.style.border = '2px solid black';
+                        if (parent ) {
+                            parent.appendChild(this);
+                            rehighlight6('move2green');
+                            resizePgtElements1('move2green',aryy2,'abcd1',array2,colorId);
+                           Player2++;
+                            }stop=false;
+                    }
+                   document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                        guti.style.border = '2px solid black';
+                        const strat=guti.querySelectorAll('div');
+                        strat.forEach(div=>{
+                                if(div.className==='pgt'){
+                                    div.style.height="";
+                                    div.style.width='';
+                                }
+                            });
+
+                    });
+                }
+            }); 
+        }else if(colorId==='three'){
+            document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                guti.onclick=function(){
+                     if(countclickblue2===0)return;
+                      countclickblue2=0;
+                    rehighlightall(array, contains);
+                    
+                    document.getElementById('rolling3').onclick = function() { 
+                        if(currentPlayer === 'abcd2')rotate(this, 'abcd2');
+                        document.getElementById('rolling3').onclick =null;
+                        };
+                    diceValueblue=0;
+                    if(stop===true){
+                        const parent = document.getElementById('move0_10');
+                            guti.style.height='5%';
+                            guti.style.width='5%';
+                            guti.style.border = '2px solid black';
+                            if (parent ) {
+                                parent.appendChild(this);
+                                rehighlight6('move0_10');
+                                Player3++;
+                                resizePgtElements1('move0_10',aryy3,'abcd2',array3,colorId);
+                                
+                            }stop=false;
+                      }
+                        document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                        guti.style.border = '2px solid black';
+                        const strat=guti.querySelectorAll('div');
+                        strat.forEach(div=>{
+                                if(div.className==='pgt'){
+                                    div.style.height="";
+                                    div.style.width='';
+                                }
+                            });
+
+                    });
+                }
+            });
+
+        }
+        else if(colorId==='four'){
+             document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                guti.onclick=function(){
+                     if(countclickyellow2===0)return;
+                      countclickyellow2=0;
+                    rehighlightall(array, contains);
+
+                    document.getElementById('rolling4').onclick = function() { 
+                        if(currentPlayer === 'abcd3')rotate(this, 'abcd3');
+                        document.getElementById('rolling4').onclick =null;
+                        };
+                    diceValueyellow=0;
+                    if(stop===true){
+                        const parent = document.getElementById('move0_30');
+                        guti.style.height='5%';
+                        guti.style.width='5%';
+                         guti.style.border = '2px solid black';
+                        if (parent ) {
+                            parent.appendChild(this);
+                           rehighlight6('move0_30');
+                          Player4++;
+                          resizePgtElements1('move0_30',aryy4,'abcd3',array4,colorId);
+                           
+                        }stop=false;
+                    }
+                     document.querySelectorAll(`.itemguti[id="${colorId}"] .guti`).forEach(guti => {
+                        guti.style.border = '2px solid black';
+                        const strat=guti.querySelectorAll('div');
+                        strat.forEach(div=>{
+                                if(div.className==='pgt'){
+                                    div.style.height="";
+                                    div.style.width='';
+                                }
+                            });
+
+                    });
+                }
+             });
+        } 
+    }
+if(currentPlayer==="abcd"){
+    const boxes = document.getElementsByClassName("plyr1");
+   const colors = [" red", "rgb(88, 1, 1)", "red", "rgb(88, 1, 1)",
+    "red"," red", "rgb(88, 1, 1)", "red", 
+    "rgb(88, 1, 1)", "red"];
+   for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      Array.from(boxes).forEach(el => {
+        el.style.backgroundColor = colors[i];
+      });
+    }, i * 200);
+  }
+
+ 
+}else if(currentPlayer==="abcd1"){
+    const boxes = document.getElementsByClassName("plyer2");
+   const colors = ["green", " rgb(1, 66, 1)", "green",
+                 " rgb(1, 66, 1)", "green","green",
+                  " rgb(1, 66, 1)", "green", " rgb(1, 66, 1)", 
+                  "green"];
+   for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      Array.from(boxes).forEach(el => {
+        el.style.backgroundColor = colors[i];
+      });
+    }, i * 200);
+  }
+
+  
+}else if(currentPlayer==="abcd2"){
+    const boxes = document.getElementsByClassName("plyer3");
+   const colors = ["blue", " rgb(3, 3, 80)", "blue",
+                 "rgb(3, 3, 80)", "blue","blue", 
+                 " rgb(3, 3, 80)", "blue", "rgb(3, 3, 80)",
+                  "blue"];
+   for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      Array.from(boxes).forEach(el => {
+        el.style.backgroundColor = colors[i];
+      });
+    }, i * 200);
+  }
+}else if(currentPlayer==="abcd3"){
+    const boxes = document.getElementsByClassName("plyer4");
+   const colors = ["yellow", "rgb(73, 73, 2)", "yellow",
+                 "rgb(73, 73, 2)", "yellow","yellow", 
+                 "rgb(73, 73, 2)", "yellow", "rgb(73, 73, 2)", 
+                 "yellow"];
+   for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      Array.from(boxes).forEach(el => {
+        el.style.backgroundColor = colors[i];
+      });
+    }, i * 200);
+  }
+}
+highlightPlayer(currentPlayer);
+    function resizePgtElements(parentId) {
+    const parent = document.getElementById(parentId);
+    if (!parent) return; 
+    const elements = parent.querySelectorAll('div.pgt');
+    const count = elements.length;   
+    let size;
+    if (count === 1) {
+        size = '25px';
+    } else if (count === 2) {
+        size = '20px';
+    } else {
+        size = '15px';
+    }
+    
+    elements.forEach(div => {
+        div.style.height = size;
+        div.style.width = size;
+    });
+}if(countclick===0){
+    const elements = document.querySelectorAll('div.guti');
+    elements.forEach(div => { 
+        div.onclick = null})
+}
+function resizePgtElements1(parentId, aryy, positionzero,array2,colorId) {
+    const parent = document.getElementById(parentId);
+    if (!parent) return;
+    let elements='';
+    let cutornot='';
+    if(positionzero === 'abcd'){
+        elements = parent.querySelectorAll('.imred');
+        cutornot='imred';
+        countclick=countclickred;
+
+    }else if(positionzero === 'abcd1'){
+        elements = parent.querySelectorAll('.imgreen');
+        cutornot='imgreen';
+         countclick=countclickgreen;
+    }else if(positionzero === 'abcd2'){
+        elements = parent.querySelectorAll('.imblue');
+        cutornot='imblue';
+         countclick=countclickblue;
+    }else if(positionzero === 'abcd3'){
+        elements = parent.querySelectorAll('.imyellow');
+        cutornot='imyellow';
+        countclick=countclickyellow;
+    }
+    elements.forEach(div => { 
+        div.onclick = function() {
+            if(countclick===0){
+                return;
+            }countclick=0;
+            let array=[];
+            let concut=';'
+            let contains=''
+            if(positionzero === 'abcd') {
+            contains = '.imred';
+            array = aryy1;
+            countclickred2=0;
+        } else if(positionzero === 'abcd1') {
+            contains = '.imgreen';
+            array = aryy2;
+            countclickgreen2=0;
+        } else if(positionzero === 'abcd2') {
+            contains = '.imblue';
+            array = aryy3;
+            countclickblue2=0;
+        } else if(positionzero === 'abcd3') {
+            contains = '.imyellow';
+            array = aryy4;
+            countclickyellow2=0;
+        }let moving='';
+            rehighlightall(array,contains);
+            let currentStep;
+            if(positionzero==='abcd'){
+                document.getElementById('rolling1').onclick = function() { 
+                        if(currentPlayer === 'abcd')rotate(this, 'abcd');
+                        document.getElementById('rolling1').onclick = null;
+                        };
+                if(div.classList.contains(array2[0])) {
+                    currentStep = redposition1;
+                    moving=array2[0];
+                } else if(div.classList.contains(array2[1])) {
+                    currentStep = redposition2;
+                    moving=array2[1];
+                } else if(div.classList.contains(array2[2])) {
+                    currentStep = redposition3;
+                    moving=array2[2];
+                } else if(div.classList.contains(array2[3])) {
+                    currentStep = redposition4;
+                    moving=array2[3];
+                } else {
+                    return; 
+                }
+            }
+           else if(positionzero==='abcd1'){
+            document.getElementById('rolling2').onclick = function() { 
+                        if(currentPlayer === 'abcd1')rotate(this, 'abcd1');
+                        document.getElementById('rolling2').onclick =null;
+                        };
+                if(div.classList.contains(array2[0])) {
+                    currentStep = greenpos1;
+                    moving=array2[0];
+                } else if(div.classList.contains(array2[1])) {
+                    currentStep = greenpos2;
+                    moving=array2[1];
+                } else if(div.classList.contains(array2[2])) {
+                    currentStep = greenpos3;
+                    moving=array2[2];
+                } else if(div.classList.contains(array2[3])) {
+                    currentStep = greenpos4;
+                    moving=array2[3];
+                } else {
+                    return; 
+                }
+            }
+            else if(positionzero==='abcd3'){
+                document.getElementById('rolling4').onclick = function() { 
+                        if(currentPlayer === 'abcd3')rotate(this, 'abcd3');
+                        document.getElementById('rolling4').onclick = null;
+                        };
+                if(div.classList.contains(array2[0])) {
+                    currentStep = yellowpos1;
+                    moving=array2[0];
+                } else if(div.classList.contains(array2[1])) {
+                    currentStep = yellowpos2;
+                    moving=array2[1];
+                } else if(div.classList.contains(array2[2])) {
+                    currentStep = yellowpos3;
+                    moving=array2[2];
+                } else if(div.classList.contains(array2[3])) {
+                    currentStep = yellowpos4;
+                    moving=array2[3];
+                } else {
+                    return; 
+                }
+            }
+           else if(positionzero==='abcd2'){
+            document.getElementById('rolling3').onclick = function() { 
+                        if(currentPlayer === 'abcd2')rotate(this, 'abcd2');
+                        document.getElementById('rolling3').onclick =null;
+                        };
+                if(div.classList.contains(array2[0])) {
+                    currentStep = bluepos1;
+                    moving=array2[0];
+                } else if(div.classList.contains(array2[1])) {
+                    currentStep = bluepos2;
+                    moving=array2[1];
+                } else if(div.classList.contains(array2[2])) {
+                    currentStep = bluepos3;
+                    moving=array2[2];
+                } else if(div.classList.contains(array2[3])) {
+                    currentStep = bluepos4;
+                    moving=array2[3];
+                } else {
+                    return; 
+                }
+            }
+            rehighlightplayerguti(positionzero);
+            let balance=0;
+            const moveNext = (step) => {
+                let movestep;
+                balance=step;
+                if(positionzero==='abcd' ){
+                     document.getElementById('rolling1').onclick=null;
+                    movestep=diceValuered;
+                }else if(positionzero==='abcd1' ){
+                    document.getElementById('rolling2').onclick = function() { 
+                        if(currentPlayer === 'abcd1')rotate(this, 'abcd1');
+                        document.getElementById('rolling2').onclick =null;
+                        };
+                    movestep=diceValuegreen;
+                    document.getElementById('rolling2').onclick=null;
+                }else if(positionzero==='abcd2' ){
+                    movestep=diceValueblue;
+                    document.getElementById('rolling3').onclick=null;
+                }else if(positionzero==='abcd3' ){
+                    movestep=diceValueyellow;
+                    document.getElementById('rolling4').onclick=null;
+                }
+                if (step >= currentStep + movestep || step >= aryy.length -1) {
+                    if(positionzero==='abcd'){
+                         document.getElementById('rolling1').onclick = function() { 
+                        if(currentPlayer === 'abcd')rotate(this, 'abcd');
+                        document.getElementById('rolling1').onclick = null;
+                        };
+                        if(div.classList.contains(array2[0])) {
+                        redposition1 = step;
+                        } else if(div.classList.contains(array2[1])) {
+                            redposition2 = step;
+                        } else if(div.classList.contains(array2[2])) {
+                            redposition3 = step;
+                        } else if(div.classList.contains(array2[3])) {
+                            redposition4 = step;
+                        }
+                    }
+                    else if(positionzero==='abcd1'){
+                         document.getElementById('rolling2').onclick = function() { 
+                        if(currentPlayer === 'abcd1')rotate(this, 'abcd1');
+                        document.getElementById('rolling2').onclick = null;
+                        };
+                        if(div.classList.contains(array2[0])) {
+                            greenpos1  = step;
+                        } else if(div.classList.contains(array2[1])) {
+                            greenpos2 = step;
+                        } else if(div.classList.contains(array2[2])) {
+                            greenpos3 = step;
+                        } else if(div.classList.contains(array2[3])) {
+                            greenpos4 = step;
+                        }
+                    }
+                    if(positionzero==='abcd2'){
+                        document.getElementById('rolling3').onclick = function() { 
+                        if(currentPlayer === 'abcd2')rotate(this, 'abcd2');
+                        document.getElementById('rolling3').onclick =null;
+                        };
+                        if(div.classList.contains(array2[0])) {
+                            bluepos1 = step;
+                        } else if(div.classList.contains(array2[1])) {
+                            bluepos2 =step;
+                        } else if(div.classList.contains(array2[2])) {
+                            bluepos3 = step;
+                        } else if(div.classList.contains(array2[3])) {
+                            bluepos4 = step;
+                        }
+                    }if(positionzero==='abcd3'){
+                        document.getElementById('rolling4').onclick = function() { 
+                        if(currentPlayer === 'abcd3')rotate(this, 'abcd3');
+                        document.getElementById('rolling4').onclick = null;
+                        };
+                        if(div.classList.contains(array2[0])) {
+                            yellowpos1 = step;
+                        } else if(div.classList.contains(array2[1])) {
+                            yellowpos2 = step;
+                        } else if(div.classList.contains(array2[2])) {
+                           yellowpos3 = step;
+                        } else if(div.classList.contains(array2[3])) {
+                            yellowpos4 = step;
+                        }
+                    }
+                    cutting(moving,positionzero);
+                    if(movestep+currentStep===aryy.length-1){
+                        let pakanosound = new Audio('New folder/pakano.mp3');
+                        pakanosound.play().catch(e => console.error("Audio play failed:", e)); 
+
+                    }
+                    if(diceValue!=6 ){
+                        if(positionzero==='abcd' && countclickred===1){
+                            movenext();
+                        }else if(positionzero==='abcd1' && countclickgreen===1){
+                            movenext();
+                        }else if(positionzero==='abcd2' && countclickblue===1){
+                            movenext();
+                        }else if(positionzero==='abcd3' && countclickyellow===1){
+                            movenext();
+                    }
+                    
+              }
+                    diceValueblue=0;
+                    diceValuegreen=0;
+                    diceValuered=0;
+                    diceValueyellow=0;               
+                    return;
+                }  
+                const targetClass = aryy[step+1];
+                const targetElement = document.querySelector(`.${targetClass}`);
+                if (targetElement) {
+                     div.classList.add('jumping');
+                    targetElement.appendChild(div);
+                    let gutisound=new Audio('New folder/guti.mp3');
+                    gutisound.play();
+                    if (step+1 === aryy.length - 1) {
+                      if(positionzero==='abcd' ){
+                           Player1in++;
+                           Player1--;
+                           win();
+                        }else if(positionzero==='abcd1'){
+                            Player2in++;
+                            Player2--;
+                            win();
+                        }else if(positionzero==='abcd2'){
+                            Player3in++;
+                            Player3--;
+                            win();
+                        }else if(positionzero==='abcd3' ){
+                            Player4in++;
+                            Player4--;
+                            win();
+                        }
+                    }
+                    setTimeout(() => {moveNext(step + 1); }, 300);     
+                }foreachmoveing(targetElement);  
+            };
+            if(positionzero==='abcd' && countclickred===1 && diceValuered+currentStep<=aryy.length-1){
+                diceValuered=diceValuered;
+                moveNext(currentStep);
+            }else if(positionzero==='abcd' && countclickred===1 && diceValuered+currentStep>aryy.length-1){
+                diceValuered=0;
+                moveNext(currentStep);
+            }
+             if(positionzero==='abcd1' && countclickgreen===1&& diceValuegreen+currentStep<=aryy.length-1){
+                 diceValuegreen=diceValuegreen;
+                moveNext(currentStep);
+
+            }else if(positionzero==='abcd1' && countclickgreen===1&& diceValuegreen+currentStep>aryy.length-1){
+                diceValuegreen=0;
+                moveNext(currentStep);
+            }
+             if(positionzero==='abcd2' && countclickblue===1&& diceValueblue+currentStep<=aryy.length-1){
+                diceValueblue=diceValueblue;
+                moveNext(currentStep);
+            }else if(positionzero==='abcd2' && countclickblue===1&& diceValueblue+currentStep>aryy.length-1){
+                diceValueblue=0;
+                moveNext(currentStep);
+            }
+            if(positionzero==='abcd3' && countclickyellow===1&& diceValueyellow+currentStep<=aryy.length-1){
+                diceValueyellow=diceValueyellow;
+                moveNext(currentStep);
+            }else if(positionzero==='abcd3' && countclickyellow===1&& diceValueyellow+currentStep>aryy.length-1){
+                diceValueyellow=0;
+                moveNext(currentStep);
+            }
+              
+        };
+    });
+
+} 
+function highlight6(parentId, contains) {
+    const parent = document.getElementById(parentId);
+    if (!parent) return;
+    const gutiElements = parent.querySelectorAll('.guti'); 
+    gutiElements.forEach(guti => {
+        if (guti.classList.contains(contains)) {
+            guti.style.height = '50%';
+            guti.style.width = '50%';
+            guti.style.border = '2px dotted black';
+            const pgt = guti.querySelector('.pgt');
+            if (pgt) {
+                pgt.style.height = "30px";
+                pgt.style.width = '30px';
+            }
+        }
+    });
+}
+function rehighlight6(parentId) {
+    const parent = document.getElementById(parentId);
+    if (!parent) return;  
+    const gutiElements = parent.querySelectorAll('.guti');
+    const count = gutiElements.length;
+    gutiElements.forEach(guti => {
+        if(count===1){
+            guti.style.border = '2px solid black';
+            guti.style.height='';
+            guti.style.width='';
+        }else if(count===2){
+            guti.style.border = '2px solid black';
+            guti.style.height='30%';
+            guti.style.width='30%';
+        }else if(count===3){
+            guti.style.border = '2px solid black';
+            guti.style.height='20%';
+            guti.style.width='20%';
+        }else if(count===4){
+            guti.style.border = '2px solid black';
+            guti.style.height='5%';
+            guti.style.width='5%';
+        }else{
+            guti.style.border = '2px solid black';
+            guti.style.height='3%';
+            guti.style.width='3%';
+        }
+        
+        const pgt = guti.querySelector('.pgt');
+        if (pgt) {
+            if(count===1){
+            pgt.style.height='';
+            pgt.style.width='';
+        }else if(count===2){
+            pgt.style.height='20px';
+           pgt.style.width='20px';
+        }else if(count===3){
+            pgt.style.height='15px';
+            pgt.style.width='15px';
+        }else{
+            pgt.style.height='10px';
+            pgt.style.width='10px';
+        }
+        }
+    });
+    resizePgtElements(parentId);
+} 
+function foreachmoveing(array) { 
+    const parent = array;
+    if (!parent){ return;}
+    else{
+    const gutiElements = parent.querySelectorAll('.guti');
+    const count=gutiElements.length;
+    gutiElements.forEach(guti => {
+        if(count===1){
+            guti.style.border = '2px solid black';
+            guti.style.height='';
+            guti.style.width='';
+        }else if(count===2){
+            guti.style.border = '2px solid black';
+            guti.style.height='30%';
+            guti.style.width='30%';
+        }else if(count===3){
+            guti.style.border = '2px solid black';
+            guti.style.height='20%';
+            guti.style.width='20%';
+        }else if(count===4){
+            guti.style.border = '2px solid black';
+            guti.style.height='5%';
+            guti.style.width='5%';
+        }else{
+            guti.style.border = '2px solid black';
+            guti.style.height='3%';
+            guti.style.width='3%';
+        }
+        
+        const pgt = guti.querySelector('.pgt');
+        if (pgt) {
+            if(count===1){
+            pgt.style.height='';
+            pgt.style.width='';
+        }else if(count===2){
+            pgt.style.height='20px';
+           pgt.style.width='20px';
+        }else if(count===3){
+            pgt.style.height='15px';
+            pgt.style.width='15px';
+        }else{
+            pgt.style.height='10px';
+            pgt.style.width='10px';
+        }
+        }
+    });
+    }
+}  
+function highlightall(array, containerClass, playerId) {
+    rehighlightall(array, containerClass);
+    let canMove = false;
+    let positions = [];
+    let playerCount = 0;
+    
+    if (playerId === 'abcd') { 
+        positions = [redposition1, redposition2, redposition3, redposition4];
+        playerCount = Player1;
+    } 
+    else if (playerId === 'abcd1') { 
+        positions = [greenpos1, greenpos2, greenpos3, greenpos4];
+        playerCount = Player2;
+    }
+    else if (playerId === 'abcd2') { 
+        positions = [bluepos1, bluepos2, bluepos3, bluepos4];
+        playerCount = Player3;
+    }
+    else if (playerId === 'abcd3') { 
+        positions = [yellowpos1, yellowpos2, yellowpos3, yellowpos4];
+        playerCount = Player4;
+    }
+    for (let i = 0; i < playerCount; i++) {
+        if (positions[i] + (playerId === 'abcd' ? diceValuered : 
+                           playerId === 'abcd1' ? diceValuegreen :
+                           playerId === 'abcd2' ? diceValueblue :
+                           diceValueyellow) <= array.length - 1) {
+            canMove = true;
+            break;
+        }
+    }
+    if (canMove) {
+        array.forEach(className => {
+            if (!['redtriangle','bluetriangle','yellowtriangle','greentriangle'].includes(className)) {
+                const elements = document.getElementsByClassName(className);
+                Array.from(elements).forEach(element => {
+                    const gutis = element.querySelectorAll(containerClass);
+                    gutis.forEach(guti => {
+                        const pieceIndex = Array.from(guti.classList).findIndex(cls => 
+                            cls.includes('redposition') || 
+                            cls.includes('greenpos') || 
+                            cls.includes('bluepos') || 
+                            cls.includes('yellowpos'));
+                        
+                        if (pieceIndex !== -1) {
+                            const posIndex = parseInt(guti.classList[pieceIndex].replace(/\D/g,'')) - 1;
+                            const diceValue = playerId === 'abcd' ? diceValuered : 
+                                            playerId === 'abcd1' ? diceValuegreen :
+                                            playerId === 'abcd2' ? diceValueblue :
+                                            diceValueyellow;
+                                            
+                            if (positions[posIndex] + diceValue <= array.length - 1) {
+                                guti.style.height = '60%';
+                                guti.style.width = '60%';
+                                guti.style.border = '2px dotted black';
+                                const pgt = guti.querySelector('.pgt');
+                                if (pgt) {
+                                    pgt.style.height = "30px";
+                                    pgt.style.width = '30px';
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    } 
+}
+function rehighlightall(array,containerClass){
+        array.forEach(className => {
+        const elements = document.getElementsByClassName(className);
+        Array.from(elements).forEach(element => {
+            const gutis = element.querySelectorAll(containerClass);
+            gutis.forEach(guti => {
+                guti.style.height = '';
+                guti.style.width = '';
+                guti.style.border = '';
+                const pgt = guti.querySelector('.pgt');
+                if (pgt) {
+                    pgt.style.height = "";
+                    pgt.style.width = '';
+                }
+            });
+        });
+    });
+}
+function cutting(moving,positionzero) {
+    let parent = document.querySelector(`.${moving}`);
+    if (!parent) return;
+    let targetparent = parent.parentElement; 
+    if(targetparent.id==='move0_2'||targetparent.id==='move2green'||targetparent.id==='move0_30'||targetparent.id==='move0_10') return;
+    let main = moving; 
+    let cutelement = '';
+    let cuttarget = '';
+    let cutmain = '';
+    let innner = '';
+
+    if (moving === 'redposition1' || moving === 'redposition2' || moving === 'redposition3' || moving === 'redposition4') {
+        if (targetparent.querySelector('.yellowpos1')) {
+            cutelement = 'yellowpos1';
+            innner = 'yellowini1';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos2')) {
+            cutelement = 'yellowpos2';
+            innner = 'yellowini2';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos3')) {
+            cutelement = 'yellowpos3';
+            innner = 'yellowini3';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos4')) {
+            cutelement = 'yellowpos4';
+            innner = 'yellowini4';
+            Player4--;
+        } else if (targetparent.querySelector('.greenpos4')) {
+            cutelement = 'greenpos4';
+            innner = 'greenini4';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos3')) {
+            cutelement = 'greenpos3';
+            innner = 'greenini3';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos2')) {
+            cutelement = 'greenpos2';
+            innner = 'greenini2';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos1')) {
+            cutelement = 'greenpos1';
+            innner = 'greenini1';
+            Player2--;
+        } else if (targetparent.querySelector('.bluepos4')) {
+            cutelement = 'bluepos4';
+            innner = 'blueini4';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos3')) {
+            cutelement = 'bluepos3';
+            innner = 'blueini3';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos2')) {
+            cutelement = 'bluepos2';
+            innner = 'blueini2';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos1')) {
+            cutelement = 'bluepos1';
+            innner = 'blueini1';
+            Player3--;
+        }
+    } else if (moving === 'greenpos1' || moving === 'greenpos2' || moving === 'greenpos3' || moving === 'greenpos4') {
+        if (targetparent.querySelector('.yellowpos1')) {
+            cutelement = 'yellowpos1';
+            innner = 'yellowini1';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos2')) {
+            cutelement = 'yellowpos2';
+            innner = 'yellowini2';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos3')) {
+            cutelement = 'yellowpos3';
+            innner = 'yellowini3';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos4')) {
+            cutelement = 'yellowpos4';
+            innner = 'yellowini4';
+            Player4--;
+        } else if (targetparent.querySelector('.bluepos4')) {
+            cutelement = 'bluepos4';
+            innner = 'blueini4';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos3')) {
+            cutelement = 'bluepos3';
+            innner = 'blueini3';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos2')) {
+            cutelement = 'bluepos2';
+            innner = 'blueini2';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos1')) {
+            cutelement = 'bluepos1';
+            innner = 'blueini1';
+            Player3--;
+        } else if (targetparent.querySelector('.redposition1')) {
+            cutelement = 'redposition1';
+            innner = 'redini1';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition2')) {
+            cutelement = 'redposition2';
+            innner = 'redini2';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition3')) {
+            cutelement = 'redposition3';
+            innner = 'redini3';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition4')) {
+            cutelement = 'redposition4';
+            innner = 'redini4';
+            Player1--;
+        }
+    } else if (moving === 'bluepos1' || moving === 'bluepos2' || moving === 'bluepos3' || moving === 'bluepos4') {
+        if (targetparent.querySelector('.yellowpos1')) {
+            cutelement = 'yellowpos1';
+            innner = 'yellowini1';
+            Player4--;
+        } else if (targetparent.querySelector('.yellowpos2')) {
+            cutelement = 'yellowpos2';
+            innner = 'yellowini2';
+             Player4--;
+        } else if (targetparent.querySelector('.yellowpos3')) {
+            cutelement = 'yellowpos3';
+            innner = 'yellowini3';
+             Player4--;
+        } else if (targetparent.querySelector('.yellowpos4')) {
+            cutelement = 'yellowpos4';
+            innner = 'yellowini4';
+             Player4--;
+        } else if (targetparent.querySelector('.redposition1')) {
+            cutelement = 'redposition1';
+            innner = 'redini1';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition2')) {
+            cutelement = 'redposition2';
+            innner = 'redini2';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition3')) {
+            cutelement = 'redposition3';
+            innner = 'redini3';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition4')) {
+            cutelement = 'redposition4';
+            innner = 'redini4';Player1--;
+        } else if (targetparent.querySelector('.greenpos4')) {
+            cutelement = 'greenpos4';
+            innner = 'greenini4';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos3')) {
+            cutelement = 'greenpos3';
+            innner = 'greenini3';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos2')) {
+            cutelement = 'greenpos2';
+            innner = 'greenini2';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos1')) {
+            cutelement = 'greenpos1';
+            innner = 'greenini1';
+            Player2--;
+        }
+    } else if (moving === 'yellowpos1' || moving === 'yellowpos2' || moving === 'yellowpos3' || moving === 'yellowpos4') {
+        if (targetparent.querySelector('.redposition1')) {
+            cutelement = 'redposition1';
+            innner = 'redini1';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition2')) {
+            cutelement = 'redposition2';
+            innner = 'redini2';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition3')) {
+            cutelement = 'redposition3';
+            innner = 'redini3';
+            Player1--;
+        } else if (targetparent.querySelector('.redposition4')) {
+            cutelement = 'redposition4';
+            innner = 'redini4';
+            Player1--;
+        } else if (targetparent.querySelector('.greenpos4')) {
+            cutelement = 'greenpos4';
+            innner = 'greenini4';
+            Player2--;
+        } else if (targetparent.querySelector('.greenpos3')) {
+            cutelement = 'greenpos3';
+            innner = 'greenini3';
+             Player2--;
+        } else if (targetparent.querySelector('.greenpos2')) {
+            cutelement = 'greenpos2';
+            innner = 'greenini2';
+             Player2--;
+        } else if (targetparent.querySelector('.greenpos1')) {
+            cutelement = 'greenpos1';
+            innner = 'greenini1';
+             Player2--;
+        } else if (targetparent.querySelector('.bluepos4')) {
+            cutelement = 'bluepos4';
+            innner = 'blueini4';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos3')) {
+            cutelement = 'bluepos3';
+            innner = 'blueini3';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos2')) {
+            cutelement = 'bluepos2';
+            innner = 'blueini2';
+            Player3--;
+        } else if (targetparent.querySelector('.bluepos1')) {
+            cutelement = 'bluepos1';
+            innner = 'blueini1';
+            Player3--;
+        }
+    }
+
+    if (cutelement && innner) {
+        const targetElement = document.querySelector(`.${innner}`);
+        if (targetElement) {
+            const pieceToCut = document.querySelector(`.${cutelement}`);
+            if (pieceToCut) {
+                targetElement.appendChild(pieceToCut);
+                let cutsound=new Audio('New folder/cut.mp3');
+                cutsound.play();
+                iscut=1;
+                if (innner === 'redini1') redposition1 = 0;
+                else if (innner === 'redini2') redposition2 = 0;
+                else if (innner === 'redini3') redposition3 = 0;
+                else if (innner === 'redini4') redposition4 = 0;
+                else if (innner === 'greenini1') greenpos1 = 0;
+                else if (innner === 'greenini2') greenpos2 = 0;
+                else if (innner === 'greenini3') greenpos3 = 0;
+                else if (innner === 'greenini4') greenpos4 = 0;
+                else if (innner === 'blueini1') bluepos1 = 0;
+                else if (innner === 'blueini2') bluepos2 = 0;
+                else if (innner === 'blueini3') bluepos3 = 0;
+                else if (innner === 'blueini4') bluepos4 = 0;
+                else if (innner === 'yellowini1') yellowpos1 = 0;
+                else if (innner === 'yellowini2') yellowpos2 = 0;
+                else if (innner === 'yellowini3') yellowpos3 = 0;
+                else if (innner === 'yellowini4') yellowpos4 = 0;
+            }
+        }
+    }  
+}function win(){
+    let playerName = '';
+    let playerColor = '';
+    
+    if(Player1in === 4) {
+        playerName = "Red";
+        playerColor = "red";
+    } else if(Player2in === 4) {
+        playerName = 'Green';
+        playerColor = "green";
+    } else if(Player3in === 4) {
+        playerName = "Blue";
+        playerColor = "blue";
+    } else if(Player4in === 4) {
+        playerName = 'Yellow';
+        playerColor = "yellow";
+    } else {
+        return;
+    }
+
+    const modal = document.createElement('div');
+    modal.style.position = 'fixed';
+    modal.style.top = '0';
+    modal.style.left = '0';
+    modal.style.width = '100%';
+    modal.style.height = '100%';
+    modal.style.backgroundColor = 'rgba(0,0,0,0.7)';
+    modal.style.display = 'flex';
+    modal.style.justifyContent = 'center';
+    modal.style.alignItems = 'center';
+    modal.style.zIndex = '1000';
+    const modalContent = document.createElement('div');
+    modalContent.style.backgroundColor = 'white';
+    modalContent.style.padding = '20px';
+    modalContent.style.borderRadius = '10px';
+    modalContent.style.textAlign = 'center';
+    modalContent.style.maxWidth = '80%';
+    const winText = document.createElement('h2');
+    winText.textContent = `${playerName} Player Wins!`;
+    winText.style.color = playerColor;
+    winText.style.fontSize = '2em';
+    winText.style.marginBottom = '20px';
+    const closeButton = document.createElement('button');
+    closeButton.textContent = 'Play Again';
+    closeButton.style.padding = '10px 20px';
+    closeButton.style.backgroundColor = playerColor;
+    closeButton.style.color = 'white';
+    closeButton.style.border = 'none';
+    closeButton.style.borderRadius = '5px';
+    closeButton.style.cursor = 'pointer';
+    closeButton.style.fontSize = '1.2em';
+    closeButton.onclick = function() {
+        document.body.removeChild(modal);
+        location.reload(); 
+    };
+    modalContent.appendChild(winText);
+    modalContent.appendChild(closeButton);
+    modal.appendChild(modalContent);
+    
+   
+    document.body.appendChild(modal);
+    let winsound = new Audio('New folder/win.mp3');
+    winsound.play().catch(e => console.error("Audio play failed:", e));
+    document.getElementById('rolling1').onclick = null;
+    document.getElementById('rolling2').onclick = null;
+    document.getElementById('rolling3').onclick = null;
+    document.getElementById('rolling4').onclick = null;
+}
+}
+</script>
+</body>
+</html>
